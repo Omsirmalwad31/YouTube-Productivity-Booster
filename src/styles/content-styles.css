@@ -1,0 +1,134 @@
+/**
+ * Content Script Styles for YouTube Productivity Booster
+ * Styles for injected elements on YouTube pages
+ */
+
+/* ================== Focus Mode Indicators ================== */
+
+/* Visual indicator that focus mode is active */
+body[data-focus-mode="active"]::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    z-index: 10000;
+    pointer-events: none;
+}
+
+/* ================== Focus Mode - Hide Distractions ================== */
+
+/* Hide all distractions */
+body[data-focus-mode="active"] #secondary,
+body[data-focus-mode="active"] ytd-secondary-column-renderer,
+body[data-focus-mode="active"] div#secondary,
+body[data-focus-mode="active"] yt-comments,
+body[data-focus-mode="active"] #comments,
+body[data-focus-mode="active"] yt-comment-thread-renderer,
+body[data-focus-mode="active"] ytd-comment-thread-renderer,
+body[data-focus-mode="active"] div[role="complementary"],
+body[data-focus-mode="active"] ytd-rich-grid-renderer {
+    display: none !important;
+}
+
+/* Hide Shorts */
+body[data-focus-mode="active"] div[data-page-type="shorts"],
+body[data-focus-mode="active"] ytd-rich-item-renderer[is-in-shorts-feed],
+body[data-focus-mode="active"] yt-formatted-string[role="button"][aria-label*="Shorts"],
+body[data-focus-mode="active"] a[href*="/shorts/"] {
+    display: none !important;
+}
+
+/* Hide autoplay and related videos */
+body[data-focus-mode="active"] .ytp-autoplay-preview,
+body[data-focus-mode="active"] ytd-endscreen-renderer,
+body[data-focus-mode="active"] yt-notification-action-renderer {
+    display: none !important;
+}
+
+/* Hide notification badges */
+body[data-focus-mode="active"] .yt-spec-badge-shape-next,
+body[data-focus-mode="active"] ytd-badge-shape-watcher {
+    display: none !important;
+}
+
+/* ================== Focus Mode - Expand Video Area ================== */
+
+/* Full-width primary content */
+body[data-focus-mode="active"] #primary {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Player expansion */
+body[data-focus-mode="active"] ytd-player {
+    width: 100% !important;
+}
+
+/* Maintain proper margins */
+body[data-focus-mode="active"] .html5-main-video {
+    width: 100% !important;
+}
+
+/* ================== Notes Panel - Animations ================== */
+
+@keyframes slideInPanel {
+    from {
+        opacity: 0;
+        transform: translateX(20px) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) translateY(0);
+    }
+}
+
+@keyframes slideOutPanel {
+    from {
+        opacity: 1;
+        transform: translateX(0) translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(20px) translateY(20px);
+    }
+}
+
+@keyframes highlightNote {
+    0% {
+        background-color: transparent;
+    }
+    50% {
+        background-color: #fffacd;
+    }
+    100% {
+        background-color: transparent;
+    }
+}
+
+/* Ensure notes panel is visible above video player */
+#booster-notes-panel {
+    z-index: 9999 !important;
+}
+
+/* Notes input focus state */
+#booster-notes-panel #notes-input:focus {
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    border-color: #667eea;
+}
+
+/* Smooth transitions for blocked content */
+ytd-video-renderer[data-booster-blocked="true"] {
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+}
+
+/* ================== Smooth Transitions ================== */
+
+/* Smooth transition when toggling elements */
+[data-booster-hidden="true"] {
+    transition: opacity 0.2s ease;
+    opacity: 0;
+}

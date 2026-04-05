@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Productivity Booster",
+  "version": "1.0.0",
+  "description": "Transform YouTube into a distraction-free, productivity-oriented learning environment with Pomodoro focus sessions, note-taking, and analytics.",
+  "permissions": [
+    "storage",
+    "notifications",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://youtu.be/*"
+  ],
+  "action": {
+    "default_title": "YouTube Productivity Booster",
+    "default_popup": "src/popup/popup.html"
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://youtu.be/*"
+      ],
+      "js": [
+        "src/content/content-script.js"
+      ],
+      "css": [
+        "src/styles/content-styles.css"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
